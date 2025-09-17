@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend Hive - Payment</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+body{font-family:'Poppins',sans-serif;margin:0;padding:0;background:linear-gradient(120deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c0fe);background-size:400% 400%;animation:gradientBG 18s ease infinite;}
+@keyframes gradientBG{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%;}}
+.container{max-width:600px;margin:100px auto;padding:20px;background:#fff;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,0.16);}
+h1{text-align:center;color:#222;margin-bottom:20px;}
+.payment-methods{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+.payment-methods label{padding:12px;background:linear-gradient(135deg,#ff6600,#ff9966);color:#fff;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.2s;font-weight:600;}
+.payment-methods label:hover{transform:scale(1.02);}
+.payment-methods input{display:none;}
+button#confirmBtn{width:100%;padding:12px;background:var(--brand,#ff6600);color:#fff;font-weight:700;border:none;border-radius:12px;cursor:pointer;transition:.2s;}
+button#confirmBtn:hover{transform:scale(1.02);}
+#toast{position:fixed;right:24px;bottom:24px;background:#ff6600;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.15);transform:translateY(30px);opacity:0;pointer-events:none;transition:all .35s ease;z-index:9999;}
+#toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Payment</h1>
+<div>Total Amount: ₹<span id="totalAmount">0</span></div>
+<div class="payment-methods">
+  <label><input type="radio" name="payMethod" value="PhonePe">📱 PhonePe</label>
+  <label><input type="radio" name="payMethod" value="GPay">💳 GPay</label>
+  <label><input type="radio" name="payMethod" value="Card">💳 Card Payment</label>
+  <label><input type="radio" name="payMethod" value="COD">💵 Cash on Delivery</label>
+</div>
+<button id="confirmBtn">Confirm Payment</button>
+</div>
+<div id="toast"></div>
+
+<script>
+const toastEl=document.getElementById('toast');
+function showToast(msg){toastEl.textContent=msg; toastEl.classList.add('show'); setTimeout(()=>toastEl.classList.remove('show'),3000);}
+function getCart(){return JSON.parse(localStorage.getItem('cart')||'[]');}
+function calculateTotal(){return getCart().reduce((s,i)=>s+i.price*i.qty,0);}
+document.getElementById('totalAmount').textContent=calculateTotal();
+document.getElementById('confirmBtn').addEventListener('click',()=>{
+  const method=document.querySelector('input[name="payMethod"]:checked');
+  if(!method){showToast('Please select a payment method!'); return;}
+  showToast(`Payment successful via ${method.value}!`);
+  localStorage.removeItem('cart');
+  setTimeout(()=>window.location.href='index.html',2000);
+});
+</script>
+</body>
+</html>

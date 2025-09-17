@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retailer Dashboard</title>
+  <link rel="stylesheet" href="seller.css">
+  <script src="seller.js" defer></script>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Retailer Panel</h2>
+      <ul>
+        <li><a href="#" data-section="addProduct">➕ Add Product</a></li>
+        <li><a href="#" data-section="orders">📦 Orders</a></li>
+        <li><a href="#" data-section="payments">💳 Payments</a></li>
+        <li><a href="#" data-section="analytics">📊 Analytics</a></li>
+        <li><button id="logoutBtn">🚪 Logout</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+      <!-- Add Product -->
+      <section id="addProduct" class="dashboard-section active">
+        <h2>Add Product</h2>
+        <form id="addProductForm">
+          <input type="text" id="productName" placeholder="Product Name" required>
+          <input type="number" id="productPrice" placeholder="Price" required>
+          <input type="text" id="productCategory" placeholder="Category" required>
+          <textarea id="productDesc" placeholder="Description" required></textarea>
+          <input type="url" id="productImage" placeholder="Image URL" required>
+          <button type="submit">Add Product</button>
+        </form>
+        <div id="productList"></div>
+      </section>
+
+      <!-- Orders -->
+      <section id="orders" class="dashboard-section">
+        <h2>Order Requests</h2>
+        <div id="orderList">
+          <!-- Orders will load dynamically -->
+        </div>
+      </section>
+
+      <!-- Payments -->
+      <section id="payments" class="dashboard-section">
+        <h2>Payments</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="paymentTable">
+            <!-- Payment data -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Analytics -->
+      <section id="analytics" class="dashboard-section">
+        <h2>Analytics</h2>
+        <div class="stats">
+          <div class="stat-card">Total Products: <span id="totalProducts">0</span></div>
+          <div class="stat-card">Pending Orders: <span id="pendingOrders">0</span></div>
+          <div class="stat-card">Completed Payments: <span id="completedPayments">0</span></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="retailer.js"></script>
+</body>
+</html>

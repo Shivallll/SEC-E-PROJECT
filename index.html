@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trend Hive - Home</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Toast -->
+  <div id="toast" aria-live="polite"></div>
+
+  <!-- Floating icons -->
+  <img src="https://img.icons8.com/ios-filled/100/000000/shopping-cart.png" class="floating f1" alt="">
+  <img src="https://img.icons8.com/ios-filled/100/000000/shopping-bag.png" class="floating f2" alt="">
+  <img src="https://img.icons8.com/ios-filled/100/000000/discount.png" class="floating f3" alt="">
+  <img src="https://img.icons8.com/ios-filled/100/000000/gift.png" class="floating f4" alt="">
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <h1>Trend Hive</h1>
+    </div>
+    <div class="nav-links">
+      <a href="#" id="navHome">Home</a>
+      <a href="#" id="navCategories">Categories</a>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button id="searchBtn">Search</button>
+    </div>
+    <div class="nav-links">
+      <a href="#">Login</a>
+      <a class="cart-link" href="cart.html">Cart <span id="cartBadge" class="cart-badge"
+          style="display:none">0</span></a>
+      <div id="miniCart"></div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <!-- Banners -->
+    <div id="banner"></div>
+
+    <!-- Category Buttons -->
+    <div id="categoryButtons"></div>
+
+    <!-- Dynamic Category Sections -->
+    <div id="categorySections"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" style="display:none">No products found.</div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 Trend Hive — All rights reserved
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
